@@ -13,6 +13,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: choco install ffmpeg -y --no-progress
       - run: pip install -r requirements.lock.txt
+      - run: npm ci --prefix hyperframes --no-fund --no-audit
       - if: matrix.code == 'before'
         run: git fetch -q https://github.com/blixvip/MotionClone.git HEAD; git checkout -q FETCH_HEAD -- app
       - run: python -m pytest -q
